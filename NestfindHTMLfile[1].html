@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nestfind - Find Your Perfect Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">Nestfind</div>
+    <div class="menu">
+      <a href="#">Pay Rent</a>
+      <a href="#" class="btn-green">Post Your Property</a>
+      <a href="#">Sign Up</a>
+      <a href="#">Log In</a>
+      <a href="#">Menu</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>World's Largest Nestfind Property Site</h1>
+    <div class="tabs">
+      <button class="active">Rent</button>
+      <button>Buy</button>
+      <button>Commercial</button>
+    </div>
+
+    <!-- Search Form -->
+    <form id="searchForm" class="search-box">
+      <select name="city">
+        <option>Noida</option>
+        <option>Delhi</option>
+        <option>Mumbai</option>
+      </select>
+      <input type="text" name="locality" placeholder="Search up to 3 localities or landmarks">
+      <select name="type">
+        <option>Full House</option>
+        <option>PG/Hostel</option>
+        <option>Flatmates</option>
+      </select>
+      <select name="bhk">
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+      </select>
+      <select name="availability">
+        <option>Immediate</option>
+        <option>Within 15 days</option>
+      </select>
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </div>
+
+  <!-- Owner Section -->
+  <div class="owner">
+    <p>Are you a Property Owner?</p>
+    <button>Post Free Property Ad</button>
+  </div>
+
+  <!-- Services Row -->
+  <div class="services">
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/moving-truck.png"/>
+      <p>Packers & Movers</p>
+    </div>
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/credit-card.png"/>
+      <p>Pay Rent</p>
+    </div>
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/agreement.png"/>
+      <p>Rental Agreement</p>
+    </div>
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/money-bag.png"/>
+      <p>Click & Earn</p>
+    </div>
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/paint-roller.png"/>
+      <p>Painting & Cleaning</p>
+    </div>
+    <div class="service">
+      <img src="https://img.icons8.com/ios-filled/50/000000/passport.png"/>
+      <p>Nestfind for NRIs</p>
+    </div>
+  </div>
+
+  <!-- Why Use Nestfind Section -->
+  <div class="why">
+    <h2>Why Use Nestfind?</h2>
+    <p>
+      Nestfind makes it easy to find your perfect home without paying any broker fees. 
+      Whether you are looking for a PG, hostel, flat, or house, Nestfind connects you 
+      directly with property owners. Save money, time, and hassle while exploring verified listings.
+    </p>
+  </div>
+
+  <script>
+    // Form submit -> send data to backend
+    document.getElementById("searchForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+
+      const response = await fetch("http://localhost:5000/search", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      alert("Search Results: " + JSON.stringify(result));
+    });
+  </script>
+</body>
+</html>
